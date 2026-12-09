@@ -1,0 +1,523 @@
+{
+  "physics_dt": 0.002,
+  "control_dt": 0.05,
+  "joint_speed_limit": 0.6,
+  "joint_acceleration_limit": 2,
+  "reference_error_limit": 0.12,
+  "collision_margin": 0.005,
+  "home": [
+    -0.6163877132342608,
+    -0.0004380088561494482,
+    -0.016452240786784464,
+    -2.446794587127688,
+    0.1729314616846233,
+    2.3506493082886184,
+    0.785398
+  ],
+  "table": {
+    "center": [
+      0.6,
+      0,
+      -0.04
+    ],
+    "half_size": [
+      0.6,
+      0.4,
+      0.04
+    ],
+    "leg_x": [
+      0.12,
+      1.08
+    ],
+    "leg_y": [
+      -0.28,
+      0.28
+    ],
+    "dimensions_status": "measured_operating_area"
+  },
+  "task": {
+    "horizon": 40,
+    "distance_scale": 0.05,
+    "joint_scale": 0.1,
+    "tcp_height": [
+      0.14,
+      0.23
+    ]
+  },
+  "workspace": {
+    "xy_min": [
+      0.26,
+      -0.28
+    ],
+    "xy_max": [
+      0.84,
+      0.28
+    ]
+  },
+  "target_radius": 0.04,
+  "obstacles": [
+    {
+      "name": "wall_lower",
+      "shape": "box",
+      "center": [
+        0.405,
+        -0.14,
+        0.17
+      ],
+      "half_size": [
+        0.135,
+        0.015,
+        0.17
+      ],
+      "rgba": [
+        0.55,
+        0.59,
+        0.64,
+        1
+      ]
+    },
+    {
+      "name": "wall_upper",
+      "shape": "box",
+      "center": [
+        0.675,
+        0.14,
+        0.17
+      ],
+      "half_size": [
+        0.135,
+        0.015,
+        0.17
+      ],
+      "rgba": [
+        0.55,
+        0.59,
+        0.64,
+        1
+      ]
+    },
+    {
+      "name": "wall_lower_return",
+      "shape": "box",
+      "center": [
+        0.285,
+        -0.065,
+        0.17
+      ],
+      "half_size": [
+        0.015,
+        0.06,
+        0.17
+      ],
+      "rgba": [
+        0.48,
+        0.32,
+        0.66,
+        1
+      ]
+    },
+    {
+      "name": "wall_upper_return",
+      "shape": "box",
+      "center": [
+        0.795,
+        0.065,
+        0.17
+      ],
+      "half_size": [
+        0.015,
+        0.06,
+        0.17
+      ],
+      "rgba": [
+        0.48,
+        0.32,
+        0.66,
+        1
+      ]
+    },
+    {
+      "name": "island_middle",
+      "shape": "box",
+      "center": [
+        0.53,
+        0.28,
+        0.17
+      ],
+      "half_size": [
+        0.025,
+        0.025,
+        0.17
+      ],
+      "rgba": [
+        0.48,
+        0.32,
+        0.66,
+        1
+      ]
+    }
+  ],
+  "target_names": [
+    "A",
+    "P",
+    "B"
+  ],
+  "target_centers": [
+    [
+      0.7,
+      -0.22,
+      0.19
+    ],
+    [
+      0.39,
+      0,
+      0.19
+    ],
+    [
+      0.4,
+      0.24,
+      0.19
+    ]
+  ],
+  "design_only": false,
+  "family": "maze",
+  "id": "maze",
+  "title": "Maze Traversal",
+  "home_tcp": [
+    0.38,
+    -0.26,
+    0.19
+  ],
+  "tcp_safety_radius_m": 0.0,
+  "collision_geometry": {
+    "convex_face_max_axes": 32,
+    "convex_face_mesh_pairs": [
+      [
+        "link5_c2",
+        "link7_c"
+      ],
+      [
+        "link5_c0",
+        "hand_c"
+      ],
+      [
+        "link5_c1",
+        "hand_c"
+      ],
+      [
+        "link5_c2",
+        "hand_c"
+      ]
+    ],
+    "convex_face_world_meshes": [
+      "hand_c"
+    ],
+    "chunk_size": 512
+  },
+  "task_spec": {
+    "semantics": "Conjunction of bounded F/G/strong-Until clauses with closed intervals and a witness-inclusive Until prefix. Times are absolute seconds.",
+    "predicates": {
+      "phase_guard": {
+        "kind": "halfspace",
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "offset": -0.15,
+        "scale": 0.05,
+        "convention": "(offset - dot(normal, tcp)) / scale >= 0"
+      }
+    },
+    "clauses": [
+      {
+        "op": "G",
+        "interval": [
+          0,
+          40
+        ],
+        "predicate": "S"
+      },
+      {
+        "op": "U",
+        "interval": [
+          0,
+          10
+        ],
+        "left": "phase_guard",
+        "right": "A"
+      },
+      {
+        "op": "F",
+        "interval": [
+          12,
+          22
+        ],
+        "predicate": "P"
+      },
+      {
+        "op": "G",
+        "interval": [
+          22,
+          24
+        ],
+        "predicate": "P"
+      },
+      {
+        "op": "F",
+        "interval": [
+          28,
+          34
+        ],
+        "predicate": "B"
+      },
+      {
+        "op": "G",
+        "interval": [
+          36,
+          40
+        ],
+        "predicate": "B"
+      }
+    ],
+    "formula": "G[0,40] S & (phase_guard U[0,10] A) & F[12,22] P & G[22,24] P & F[28,34] B & G[36,40] B",
+    "original_clauses": [
+      {
+        "op": "G",
+        "interval": [
+          0,
+          40
+        ],
+        "predicate": "safe"
+      },
+      {
+        "op": "G",
+        "interval": [
+          0,
+          40
+        ],
+        "predicate": "joints"
+      },
+      {
+        "op": "G",
+        "interval": [
+          0,
+          40
+        ],
+        "predicate": "workspace"
+      },
+      {
+        "op": "U",
+        "interval": [
+          0,
+          10
+        ],
+        "left": "phase_guard",
+        "right": "A"
+      },
+      {
+        "op": "F",
+        "interval": [
+          12,
+          22
+        ],
+        "predicate": "P"
+      },
+      {
+        "op": "G",
+        "interval": [
+          22,
+          24
+        ],
+        "predicate": "P"
+      },
+      {
+        "op": "F",
+        "interval": [
+          28,
+          34
+        ],
+        "predicate": "B"
+      },
+      {
+        "op": "G",
+        "interval": [
+          36,
+          40
+        ],
+        "predicate": "B"
+      }
+    ],
+    "original_formula": "G[0,40](safe & joints & workspace) & (y <= -0.15 U[0,10] A) & F[12,22] P & G[22,24] P & F[28,34] B & G[36,40] B",
+    "safety_definition": "S is the conjunction of original physical safety, joints and workspace guards; no added TCP sphere."
+  },
+  "bilevel": {
+    "distance_weight": 0.0,
+    "exploration": 1.0,
+    "horizon_steps": 32,
+    "initial_reference_mode": "gravity_equilibrium",
+    "iterations": 1,
+    "noise_correlation": 0.0,
+    "noise_std": 0.01,
+    "penalty": {
+      "backup_weight": 8.0,
+      "cap": 0.25,
+      "goal_steady": 0.15,
+      "goal_weight": 8.0,
+      "guard_steady": 0.25,
+      "initial_slack": 12.0,
+      "margin": 0.1,
+      "safety_weight": 200.0,
+      "initial_slack_by_clause": [
+        0.1,
+        0.2,
+        10,
+        10,
+        16,
+        16
+      ]
+    },
+    "reference_fallback": "none",
+    "samples": 64,
+    "shrink": 0.8,
+    "slew_weight": 0.0,
+    "temperature": 0.05
+  },
+  "ablations": {
+    "low_only": {
+      "allocation": "fixed_within_task_windows",
+      "bilevel_overrides": {
+        "noise_std": 0.12,
+        "temperature": 0.05,
+        "samples": 64,
+        "horizon_steps": 96,
+        "iterations": 6,
+        "penalty": {
+          "safety_weight": 800,
+          "goal_weight": 24,
+          "backup_weight": 24,
+          "cap": 0.01,
+          "guard_steady": 0.11,
+          "goal_steady": 0.25,
+          "initial_slack": 12,
+          "margin": 0.1,
+          "initial_slack_by_clause": [
+            0.1,
+            0.2,
+            10,
+            10,
+            16,
+            10
+          ]
+        },
+        "shrink": 0.4
+      },
+      "fixed_allocation_seconds": [
+        10,
+        20,
+        32
+      ],
+      "initial_optimizer_batches": 32
+    }
+  },
+  "evaluation": {
+    "initial_jitter_rad": 0.012,
+    "methods": [
+      "full",
+      "high_only",
+      "low_only"
+    ],
+    "metrics": [
+      "success_rate",
+      "successful_mean_STL_rho"
+    ],
+    "seed": 26113006,
+    "trials": 20
+  },
+  "tgpo": {
+    "actor_learning_rate": 3e-05,
+    "batch_size": 64,
+    "clip_epsilon": 0.2,
+    "current_goal_encoding_version": "active-prefix-clamped-v2",
+    "current_goal_features": false,
+    "curriculum": {
+      "evaluate_every": 10,
+      "full_task_minimum_iterations": 40,
+      "promotion_success_rate": 0.98,
+      "stages": [
+        {
+          "name": "lesson_001",
+          "active_events": 3,
+          "horizon_seconds": 40.0,
+          "minimum_updates": 20
+        }
+      ]
+    },
+    "elite_size": 32,
+    "entropy_coefficient": 0.001,
+    "gae_lambda": 0.9872585449,
+    "gamma": 0.9987476494,
+    "grad_norm_clip": 0.5,
+    "hidden": [
+      512,
+      512,
+      512
+    ],
+    "initial_jitter_rad": 0.012,
+    "initial_log_std": -2.3,
+    "learning_rate": 0.0001,
+    "minibatch_size": 8192,
+    "policy_dt": 0.05,
+    "ppo_epochs": 8,
+    "reward": {
+      "distance": 5.0,
+      "invariance": -35.0,
+      "progress": 2000.0,
+      "success": 50.0,
+      "terminal_robustness": 20.0,
+      "scale": 0.05
+    },
+    "rollout_threads": 16,
+    "sampling": {
+      "hold_fixed_coordinates": true,
+      "mcmc_fraction": 0.4,
+      "proposal_steps": 10,
+      "steps": 500,
+      "temperature": 1.0,
+      "uniform_fraction": 0.2,
+      "warmup": 200
+    },
+    "tolerance_seconds": 0.5,
+    "tolerance_seconds_by_event": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "feature_encoding_version": "v2_distinct_joint_feedback_function_preserved"
+  },
+  "training_backend": {
+    "pretraining": "standard PPO with the shared approximate servo; no teacher paths or actions",
+    "pretraining_curriculum_minimum_updates": 20,
+    "final_adaptation": "at least20 fresh full40s native PPO updates"
+  },
+  "operating_area": {
+    "xy_min": [
+      0,
+      -0.4
+    ],
+    "xy_max": [
+      1.2,
+      0.4
+    ],
+    "tool_edge_margin": 0.02,
+    "units": "m",
+    "measurement_date": "2026-10-27",
+    "frame": "x forward from base; y left; base origin at (0,0)",
+    "source": "User measured usable area: forward 1.20 m, left/right 0.40 m",
+    "tool_bodies": [
+      "hand",
+      "left_finger",
+      "right_finger"
+    ]
+  }
+}

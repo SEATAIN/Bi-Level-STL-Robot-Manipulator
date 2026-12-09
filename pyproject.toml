@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a-bi-level-neural-guided-path-integral-framework-for-real-time-full-horizon-signal-temporal-logic-tasks-robot-manipulator"
+version = "0.1.0"
+description = "A Bi-Level Neural-guided Path Integral Framework for Real-Time Full-Horizon Signal Temporal Logic Tasks robot manipulator"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "jax==0.6.2", "jaxlib==0.6.2", "flax==0.10.7", "optax==0.2.6",
+  "mujoco==3.3.7", "numpy==2.2.6", "scipy==1.15.3",
+  "matplotlib==3.10.8", "stljax==1.1.3",
+  "chex==0.1.90", "orbax-checkpoint==0.11.30", "tensorstore==0.1.78",
+]
+
+[project.optional-dependencies]
+cuda = ["jax[cuda12]==0.6.2"]
+
+[project.urls]
+"Main project" = "https://github.com/luoyushuang11/A-Bi-Level-Neural-guided-Path-Integral-Framework-for-Real-Time-Full-Horizon-Signal-Temporal-Logic"
+
+[project.scripts]
+franka-sim = "franka_sim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+simulation_franka = ["*.c", "_maze_pick_place/*.c", "assets/panda/*", "assets/panda/assets/*"]

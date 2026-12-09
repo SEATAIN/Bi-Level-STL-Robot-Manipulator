@@ -1,0 +1,420 @@
+{
+  "bilevel": {
+    "distance_weight": 0.0,
+    "exploration": 1.0,
+    "horizon_steps": 32,
+    "initial_reference_mode": "gravity_equilibrium",
+    "iterations": 1,
+    "noise_correlation": 0.0,
+    "noise_std": 0.02,
+    "penalty": {
+      "backup_weight": 8.0,
+      "cap": 0.25,
+      "goal_steady": 0.15,
+      "goal_weight": 8.0,
+      "guard_steady": 0.25,
+      "initial_slack": 12.0,
+      "margin": 0.1,
+      "safety_weight": 40.0,
+      "initial_slack_by_clause": [
+        0.1,
+        0.2,
+        7,
+        16,
+        24,
+        32
+      ]
+    },
+    "reference_fallback": "none",
+    "samples": 64,
+    "shrink": 0.8,
+    "slew_weight": 0.0,
+    "temperature": 0.05
+  },
+  "collision_geometry": {
+    "convex_face_max_axes": 32,
+    "convex_face_mesh_pairs": [
+      [
+        "link5_c2",
+        "link7_c"
+      ],
+      [
+        "link5_c0",
+        "hand_c"
+      ],
+      [
+        "link5_c1",
+        "hand_c"
+      ],
+      [
+        "link5_c2",
+        "hand_c"
+      ]
+    ],
+    "convex_face_world_meshes": [
+      "hand_c"
+    ]
+  },
+  "collision_margin": 0.005,
+  "control_dt": 0.05,
+  "design_only": false,
+  "evaluation": {
+    "initial_jitter_rad": 0.012,
+    "methods": [
+      "full",
+      "high_only",
+      "low_only"
+    ],
+    "metrics": [
+      "success_rate",
+      "successful_mean_STL_rho"
+    ],
+    "seed": 26112907,
+    "trials": 20
+  },
+  "family": "reach_avoid",
+  "home": [
+    -0.697902822595057,
+    -0.13841484893068087,
+    0.0,
+    -2.7034877306940226,
+    0.0,
+    2.5650728817633417,
+    0.785398
+  ],
+  "home_tcp": [
+    0.31,
+    -0.26,
+    0.17
+  ],
+  "id": "reach_avoid",
+  "joint_acceleration_limit": 2,
+  "joint_speed_limit": 0.6,
+  "obstacles": [
+    {
+      "center": [
+        0.48,
+        -0.18,
+        0.1
+      ],
+      "half_size": [
+        0.03,
+        0.03,
+        0.1
+      ],
+      "name": "block_01",
+      "rgba": [
+        0.78,
+        0.27,
+        0.22,
+        1
+      ],
+      "shape": "box"
+    },
+    {
+      "center": [
+        0.76,
+        -0.1,
+        0.1
+      ],
+      "half_size": [
+        0.03,
+        0.03,
+        0.1
+      ],
+      "name": "block_02",
+      "rgba": [
+        0.24,
+        0.53,
+        0.71,
+        1
+      ],
+      "shape": "box"
+    },
+    {
+      "center": [
+        0.52,
+        0.31,
+        0.1
+      ],
+      "half_size": [
+        0.03,
+        0.03,
+        0.1
+      ],
+      "name": "block_03",
+      "rgba": [
+        0.62,
+        0.4,
+        0.7,
+        1
+      ],
+      "shape": "box"
+    },
+    {
+      "center": [
+        0.25,
+        0.02,
+        0.1
+      ],
+      "half_size": [
+        0.03,
+        0.03,
+        0.1
+      ],
+      "name": "block_04",
+      "rgba": [
+        0.72,
+        0.55,
+        0.26,
+        1
+      ],
+      "shape": "box"
+    }
+  ],
+  "physics_dt": 0.002,
+  "reference_error_limit": 0.12,
+  "table": {
+    "center": [
+      0.6,
+      0,
+      -0.04
+    ],
+    "dimensions_status": "measured_operating_area",
+    "half_size": [
+      0.6,
+      0.4,
+      0.04
+    ],
+    "leg_x": [
+      0.12,
+      1.08
+    ],
+    "leg_y": [
+      -0.28,
+      0.28
+    ]
+  },
+  "target_centers": [
+    [
+      0.66,
+      -0.26,
+      0.17
+    ],
+    [
+      0.66,
+      0.24,
+      0.17
+    ],
+    [
+      0.33,
+      0.27,
+      0.17
+    ],
+    [
+      0.46,
+      0.02,
+      0.17
+    ],
+    [
+      0.31,
+      -0.26,
+      0.17
+    ]
+  ],
+  "target_names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "target_radius": 0.04,
+  "task": {
+    "distance_scale": 0.05,
+    "horizon": 8.0,
+    "joint_scale": 0.1,
+    "tcp_height": [
+      0.13,
+      0.21
+    ]
+  },
+  "task_spec": {
+    "clauses": [
+      {
+        "op": "G",
+        "interval": [
+          0,
+          8
+        ],
+        "predicate": "S"
+      },
+      {
+        "op": "F",
+        "interval": [
+          0,
+          2
+        ],
+        "predicate": "A"
+      },
+      {
+        "op": "F",
+        "interval": [
+          1,
+          3
+        ],
+        "predicate": "B"
+      },
+      {
+        "op": "F",
+        "interval": [
+          2,
+          4
+        ],
+        "predicate": "C"
+      },
+      {
+        "op": "F",
+        "interval": [
+          3,
+          5
+        ],
+        "predicate": "D"
+      },
+      {
+        "op": "F",
+        "interval": [
+          4,
+          6
+        ],
+        "predicate": "E"
+      }
+    ],
+    "formula": "G[0,8] S and bounded F targets A..E (see clauses)",
+    "safety_definition": "Whole-arm conservative collision clearance minus5mm, native substep near-contact/joint/TCP-height/workspace/tool-table-edge minima, and a2cm TCP work-point sphere outside obstacles. No payload or grasp."
+  },
+  "tcp_safety_radius_m": 0.02,
+  "tgpo": {
+    "actor_learning_rate": 3e-05,
+    "batch_size": 4,
+    "clip_epsilon": 0.2,
+    "current_goal_encoding_version": "active-prefix-clamped-v2",
+    "current_goal_features": true,
+    "curriculum": {
+      "evaluate_every": 10,
+      "full_task_minimum_iterations": 20,
+      "promotion_success_rate": 0.8,
+      "stages": [
+        {
+          "name": "lesson_120",
+          "active_events": 1,
+          "horizon_seconds": 2.0,
+          "training_goal_radii_m": [
+            0.16,
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ],
+          "minimum_updates": 10
+        },
+        {
+          "name": "lesson_121",
+          "active_events": 5,
+          "horizon_seconds": 8.0,
+          "minimum_updates": 20
+        }
+      ]
+    },
+    "elite_size": 32,
+    "entropy_coefficient": 0.001,
+    "gae_lambda": 0.9872585449,
+    "gamma": 0.9987476494,
+    "grad_norm_clip": 0.5,
+    "hidden": [
+      512,
+      512,
+      512
+    ],
+    "initial_jitter_rad": 0.012,
+    "initial_log_std": -2.3,
+    "learning_rate": 0.0003,
+    "minibatch_size": 256,
+    "policy_dt": 0.05,
+    "ppo_epochs": 2,
+    "reward": {
+      "distance": 5.0,
+      "invariance": -35.0,
+      "progress": 2000.0,
+      "scale": 0.05,
+      "success": 50.0,
+      "terminal_robustness": 20.0
+    },
+    "rollout_threads": 2,
+    "sampling": {
+      "hold_fixed_coordinates": true,
+      "mcmc_fraction": 0.4,
+      "proposal_steps": 10,
+      "steps": 16,
+      "temperature": 1.0,
+      "uniform_fraction": 0.2,
+      "warmup": 8
+    },
+    "tolerance_seconds": 0.5,
+    "tolerance_seconds_by_event": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "title": "Short Reach/Avoid Training Example",
+  "training_backend": {
+    "final_adaptation": "native MuJoCo substep feedback, >=20fresh full54s all-parameter PPO",
+    "pretraining": "same approximate servo and conservative geometry model, ordinary PPO; no trajectory teachers",
+    "pretraining_curriculum_minimum_updates": 20
+  },
+  "workspace": {
+    "xy_max": [
+      0.82,
+      0.31
+    ],
+    "xy_min": [
+      0.26,
+      -0.31
+    ]
+  },
+  "ablations": {
+    "low_only": {
+      "allocation": "fixed_original_upper_bounds",
+      "bilevel_overrides": {
+        "noise_std": 0.15,
+        "temperature": 0.2,
+        "samples": 128,
+        "horizon_steps": 48,
+        "iterations": 2
+      }
+    }
+  },
+  "operating_area": {
+    "frame": "x forward from base; y left; base origin at (0,0)",
+    "measurement_date": "2026-10-27",
+    "source": "User measured usable area: forward 1.20 m, left/right 0.40 m",
+    "tool_bodies": [
+      "hand",
+      "left_finger",
+      "right_finger"
+    ],
+    "tool_edge_margin": 0.02,
+    "units": "m",
+    "xy_max": [
+      1.2,
+      0.4
+    ],
+    "xy_min": [
+      0,
+      -0.4
+    ]
+  }
+}

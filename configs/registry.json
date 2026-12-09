@@ -1,0 +1,38 @@
+{
+  "reach_avoid": {
+    "name": "Reach and Avoidance",
+    "config": "configs/reach_avoid.json",
+    "cases": "configs/cases/reach_avoid.json",
+    "model": "models/reach_avoid.msgpack",
+    "model_sha256": "3b36235d512920079a0c6944755bf772c7e23fed090b4a9f62d05acc2015a33c",
+    "config_sha256": "58434497cebe12f4c59e003b4d1b1fbd92873e4cb833fe563c1c3e0e572da0dc",
+    "cases_sha256": "661934acff88721e153fd1913a54185624f2d18f26cdd66d120d662eec4e3c77"
+  },
+  "reach_avoid_pick_place": {
+    "name": "Reach and Avoidance with Pick and Place",
+    "config": "configs/reach_avoid_pick_place.json",
+    "cases": "configs/cases/reach_avoid_pick_place.json",
+    "model": "models/reach_avoid_pick_place.msgpack",
+    "model_sha256": "875c27b3d4bad6472c9a58607b68fb36674bba29925f12ac246de6c8160f3a1d",
+    "config_sha256": "d874336634ddb9fcb6bba10c7c9861c025d40d1e7e272a724ab15c5369b4b29f",
+    "cases_sha256": "da4c5dd684ee82654acf8ac341373e15af8044df041c483c1628f53d69e269ba"
+  },
+  "maze": {
+    "name": "Maze Traversal",
+    "config": "configs/maze.json",
+    "cases": "configs/cases/maze.json",
+    "model": "models/maze.msgpack",
+    "model_sha256": "0a4354e6340f5ceed677702e76f57833ab39eaed2cbcfded233ee74be1873562",
+    "config_sha256": "829f756972a0cdf0997af843b43a59dd1f4dbf3b83e82819da4eb5e0cd419a8e",
+    "cases_sha256": "3b96aaa5bb017c5e5ee922029a77d176537045884018ae7f83979e406f5ea6f9"
+  },
+  "maze_pick_place": {
+    "name": "Maze Traversal with Pick and Place",
+    "config": "configs/maze_pick_place.json",
+    "cases": "configs/cases/maze_pick_place.json",
+    "model": "models/maze_pick_place.msgpack",
+    "model_sha256": "bd5df402e1532b1004719403edb380110f1c61c835f37cf47b34b366eca6d940",
+    "config_sha256": "2d2e416f645377c185cd1c81cb141864e9b0219ca987a9e6c1ab0028a6569ca8",
+    "cases_sha256": "4bb607adcdd5476d50cff7b1f74487f01be5bbd713961626682e69c1b593dbc2"
+  }
+}

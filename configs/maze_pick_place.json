@@ -1,0 +1,2024 @@
+{
+  "design_only": false,
+  "physics_dt": 0.002,
+  "control_dt": 0.05,
+  "joint_speed_limit": 0.6,
+  "joint_acceleration_limit": 2,
+  "reference_error_limit": 0.12,
+  "collision_margin": 0.005,
+  "home": [
+    -0.767218348324229,
+    -0.23752059445399906,
+    0.0,
+    -2.7404801289061007,
+    0.0,
+    2.5029595344521938,
+    0.5252781560681047
+  ],
+  "table": {
+    "center": [
+      0.6,
+      0,
+      -0.04
+    ],
+    "half_size": [
+      0.6,
+      0.4,
+      0.04
+    ],
+    "leg_x": [
+      0.12,
+      1.08
+    ],
+    "leg_y": [
+      -0.28,
+      0.28
+    ],
+    "dimensions_status": "measured_operating_area"
+  },
+  "task": {
+    "horizon": 70,
+    "distance_scale": 0.05,
+    "joint_scale": 0.1,
+    "tcp_height": [
+      0.02,
+      0.2
+    ]
+  },
+  "workspace": {
+    "xy_min": [
+      0.22,
+      -0.34
+    ],
+    "xy_max": [
+      0.81,
+      0.34
+    ]
+  },
+  "target_radius": 0.04,
+  "family": "maze",
+  "id": "maze_pick_place",
+  "title": "Maze Traversal with Pick and Place",
+  "target_names": [
+    "A",
+    "B",
+    "P",
+    "C",
+    "E"
+  ],
+  "target_centers": [
+    [
+      0.28,
+      -0.27,
+      0.025
+    ],
+    [
+      0.72,
+      -0.27,
+      0.19
+    ],
+    [
+      0.53,
+      0.005,
+      0.19
+    ],
+    [
+      0.39,
+      0.25,
+      0.025
+    ],
+    [
+      0.31,
+      0.15,
+      0.19
+    ]
+  ],
+  "obstacles": [
+    {
+      "name": "wall_lower",
+      "shape": "box",
+      "center": [
+        0.5,
+        -0.14,
+        0.1
+      ],
+      "half_size": [
+        0.1,
+        0.015,
+        0.1
+      ],
+      "rgba": [
+        0.55,
+        0.59,
+        0.64,
+        1
+      ]
+    },
+    {
+      "name": "wall_upper",
+      "shape": "box",
+      "center": [
+        0.675,
+        0.16,
+        0.1
+      ],
+      "half_size": [
+        0.135,
+        0.015,
+        0.1
+      ],
+      "rgba": [
+        0.55,
+        0.59,
+        0.64,
+        1
+      ]
+    },
+    {
+      "name": "wall_lower_return",
+      "shape": "box",
+      "center": [
+        0.415,
+        -0.105,
+        0.1
+      ],
+      "half_size": [
+        0.015,
+        0.02,
+        0.1
+      ],
+      "rgba": [
+        0.48,
+        0.32,
+        0.66,
+        1
+      ]
+    },
+    {
+      "name": "wall_upper_return",
+      "shape": "box",
+      "center": [
+        0.795,
+        0.075,
+        0.1
+      ],
+      "half_size": [
+        0.015,
+        0.06,
+        0.1
+      ],
+      "rgba": [
+        0.48,
+        0.32,
+        0.66,
+        1
+      ]
+    },
+    {
+      "name": "island_middle",
+      "shape": "box",
+      "center": [
+        0.64,
+        0.28,
+        0.1
+      ],
+      "half_size": [
+        0.025,
+        0.025,
+        0.1
+      ],
+      "rgba": [
+        0.48,
+        0.32,
+        0.66,
+        1
+      ]
+    }
+  ],
+  "manipulation": {
+    "status": "native_training_task_not_validated",
+    "object": {
+      "name": "payload",
+      "size": [
+        0.06,
+        0.03,
+        0.05
+      ],
+      "mass_kg": 0.06,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "rgba": [
+        1.0,
+        0.66,
+        0.08,
+        1
+      ]
+    },
+    "pickup": "A",
+    "checkpoints": [
+      "B",
+      "P"
+    ],
+    "place": "C",
+    "finish": "E",
+    "carry_tcp_height_m": 0.19,
+    "lift_object_bottom_min_m": 0.1,
+    "inspection_finger_joint_m": 0.015,
+    "pickup_guard_radius_m": 0.09,
+    "drop_guard_radius_m": 0.085,
+    "placement_xy_tolerance_m": 0.04,
+    "placement_center_height_tolerance_m": 0.005,
+    "placement_speed_tolerance_m_s": 0.01,
+    "retreat_height_min_m": 0.14,
+    "planned_grasp_evidence": "Both finger contacts plus lifted object and bounded object/tool relative motion; a close command or a TCP visit alone is insufficient.",
+    "allowed_contacts": [
+      "payload-table support",
+      "payload-left/right finger grasp"
+    ],
+    "forbidden_contacts": [
+      "robot-obstacle",
+      "robot-table",
+      "unapproved self-contact",
+      "payload-obstacle",
+      "payload-nonfinger robot contact"
+    ],
+    "planning_requirement": "Carry predictions must include payload geometry and grasp mode. Global safe excludes only explicit task contacts, never obstacle contacts. No kinematic weld is claimed as a physical grasp."
+  },
+  "manipulation_runtime": {
+    "finger_speed_m_s": 0.04,
+    "gripper_servo_gain_scale": 2.0,
+    "contact_solver": {
+      "cone": "elliptic",
+      "impratio": 10
+    },
+    "reference_fallback": "none",
+    "physical_grasp_required": true,
+    "native_physics_training": true,
+    "finger_command_mode": "position"
+  },
+  "collision_geometry": {
+    "convex_face_mesh_pairs": [
+      [
+        "link5_c2",
+        "link7_c"
+      ]
+    ],
+    "convex_face_world_meshes": [
+      "hand_c"
+    ],
+    "convex_face_mesh_box_pairs": [
+      [
+        "hand_c",
+        "payload_box"
+      ]
+    ],
+    "convex_face_mesh_box_max_axes": 64,
+    "convex_face_max_axes": 32,
+    "convex_face_mesh_box_edge_max_axes": 32
+  },
+  "task_spec": {
+    "semantics": "Conjunction of bounded F/G/strong-Until clauses with closed intervals and a witness-inclusive Until prefix. Times are absolute seconds.",
+    "formula": "G[0,70] S & (near_A U[0,12] picked) & (lower_lane U[0,26] (held & B)) & ((outside_C & entry_route) U[0,42] (held & P)) & G[12,70] transport_ok & F[43,58] placed_C & G[58,70] stable_C & F[59,70] (at_E & released)",
+    "clauses": [
+      {
+        "op": "G",
+        "interval": [
+          0,
+          70
+        ],
+        "predicate": "S"
+      },
+      {
+        "op": "U",
+        "interval": [
+          0,
+          12
+        ],
+        "left": "near_A",
+        "right": "picked"
+      },
+      {
+        "op": "U",
+        "interval": [
+          0,
+          26
+        ],
+        "left": "lower_lane",
+        "right": "held & B"
+      },
+      {
+        "op": "U",
+        "interval": [
+          0,
+          42
+        ],
+        "left": "outside_C & entry_route",
+        "right": "held & P"
+      },
+      {
+        "op": "G",
+        "interval": [
+          12,
+          70
+        ],
+        "predicate": "transport_ok"
+      },
+      {
+        "op": "F",
+        "interval": [
+          43,
+          58
+        ],
+        "predicate": "placed_C"
+      },
+      {
+        "op": "G",
+        "interval": [
+          58,
+          70
+        ],
+        "predicate": "stable_C"
+      },
+      {
+        "op": "F",
+        "interval": [
+          59,
+          70
+        ],
+        "predicate": "at_E & released"
+      }
+    ],
+    "predicates": {
+      "S": "Whole-arm and payload obstacle/self clearance, joints, 2-20cm TCP height and measured-table/tool-edge bounds. Only intended finger/payload and table/payload contacts are permitted.",
+      "near_A": "TCP planar distance to A <= 9cm before physical pickup.",
+      "picked": "Measured sustained bilateral grasp and payload bottom lifted at least 10cm.",
+      "lower_lane": "TCP y <= 0 until the held object reaches B.",
+      "held": "Native bilateral contact and bounded relative motion, not a close command or weld.",
+      "B": "Payload center inside the 4cm ball at B, at the lower maze entrance.",
+      "P": "Held payload center inside the original4cm ball at the internal middle checkpoint [0.53,0.005,0.19].",
+      "outside_C": "TCP stays at least 8.5cm from C in the plane until P is reached carrying the payload.",
+      "transport_ok": "held OR supported_C, robustness=max(rho_held,rho_supported_C). supported_C requires actual table support at C with original XY/height/upright bounds; it permits fingers to open during placement. This atom does not certify placed_C or released; those keep all original speed/opening/contact requirements.",
+      "placed_C": "Native support at C, position/height/speed/upright tolerances, actual gripper opening and no finger contact, held=false.",
+      "stable_C": "Released payload remains correctly supported and stable at C.",
+      "at_E": "TCP inside the independent 4cm ball at E.",
+      "released": "Open gripper, no finger-payload contact, held=false and payload remains placed at C.",
+      "supported_C": "Native table support with original 4cm XY, 5mm height and 10deg upright bounds at C; no release certificate.",
+      "entry_route": "(payload_y <= -0.18) OR (payload_x >= 0.65) OR (payload_y >= -0.07); rho=max(-0.18-y,x-0.65,y+0.07)/0.05. Required continuously on the strong-Until prefix before middle P."
+    }
+  },
+  "bilevel": {
+    "reference_fallback": "none",
+    "samples": 64,
+    "horizon_steps": 32,
+    "iterations": 1,
+    "noise_std": 0.01,
+    "temperature": 0.05,
+    "shrink": 0.8,
+    "exploration": 1.0,
+    "noise_correlation": 0.0,
+    "distance_weight": 0.0,
+    "slew_weight": 0.0,
+    "hard_candidate_filter": false,
+    "weighted_mean_replacement": false,
+    "penalty": {
+      "initial_slack": 12.0,
+      "goal_steady": 0.15,
+      "guard_steady": 0.15,
+      "cap": 0.25,
+      "goal_weight": 8.0,
+      "safety_weight": 20.0,
+      "backup_weight": 8.0,
+      "margin": 0.1,
+      "initial_slack_by_clause": [
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        350.0,
+        350.0,
+        350.0
+      ]
+    }
+  },
+  "evaluation": {
+    "trials_per_method": 20,
+    "seed": 26112644,
+    "methods": [
+      "full",
+      "high_only",
+      "low_only"
+    ],
+    "initial_jitter_rad": 0.008,
+    "initial_object_xy_jitter_m": 0.003,
+    "metrics": [
+      "success_rate",
+      "mean_rho"
+    ]
+  },
+  "tgpo": {
+    "hidden": [
+      512,
+      512,
+      512
+    ],
+    "policy_dt": 0.05,
+    "batch_size": 128,
+    "learning_rate": 0.0003,
+    "ppo_epochs": 8,
+    "minibatch_size": 16384,
+    "gamma": 0.9987476493904754,
+    "gae_lambda": 0.9872585449014338,
+    "clip_epsilon": 0.2,
+    "grad_norm_clip": 0.5,
+    "entropy_coefficient": 0.001,
+    "initial_log_std": [
+      -3.1849117279052734,
+      -3.154972791671753,
+      -3.110599994659424,
+      -3.209874391555786,
+      -3.0336787700653076,
+      -3.1144020557403564,
+      -3.0804331302642822,
+      -1.8971199989318848
+    ],
+    "initial_jitter_rad": 0.008,
+    "initial_object_xy_jitter_m": 0.003,
+    "elite_size": 32,
+    "tolerance_seconds": 0.5,
+    "sampling": {
+      "uniform_fraction": 0.2,
+      "mcmc_fraction": 0.4,
+      "steps": 500,
+      "warmup": 200,
+      "proposal_steps": 10,
+      "temperature": 1.0
+    },
+    "reward": {
+      "distance": 20.0,
+      "invariance": -35.0,
+      "pose_distance_m_per_rad": 0.15,
+      "progress": 2000.0,
+      "release_guidance_fade_m": 0.015,
+      "release_guidance_full_height_m": 0.03,
+      "scale": 0.05,
+      "success": 50.0,
+      "terminal_robustness": 20.0,
+      "release_guidance_xy_fade_m": 0.005,
+      "route_distance": "entry_geodesic_pending",
+      "finish_release_distance_gain": 10.0,
+      "placement_tcp_distance_gain": 30.0,
+      "placement_tcp_distance_scope": "supported_clearance_last_goal",
+      "placement_tcp_offset_m": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "align_G_activation_sample": true
+    },
+    "curriculum": {
+      "kind": "task_curriculum_and_prefix",
+      "minimum_iterations": 5,
+      "evaluate_every": 5,
+      "promotion_success_rate": 0.8,
+      "full_task_minimum_iterations": 20,
+      "stages": [
+        {
+          "name": "lesson_012",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.16
+          }
+        },
+        {
+          "name": "lesson_013",
+          "active_events": 2,
+          "horizon_seconds": 18.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.12
+          },
+          "require_selected_time_progress": true,
+          "training_B_deadline_seconds": 18.0
+        },
+        {
+          "name": "lesson_014",
+          "active_events": 3,
+          "horizon_seconds": 18.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.25
+          },
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              12,
+              17
+            ],
+            [
+              16,
+              18
+            ]
+          ],
+          "training_B_deadline_seconds": 18.0,
+          "training_P_deadline_seconds": 18.0
+        },
+        {
+          "name": "lesson_015",
+          "active_events": 3,
+          "horizon_seconds": 18.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.23
+          },
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              12,
+              17
+            ],
+            [
+              16,
+              18
+            ]
+          ],
+          "training_B_deadline_seconds": 18.0,
+          "training_P_deadline_seconds": 18.0
+        },
+        {
+          "name": "lesson_016",
+          "active_events": 3,
+          "horizon_seconds": 22.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.21
+          },
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              12,
+              17
+            ],
+            [
+              16,
+              22
+            ]
+          ],
+          "training_B_deadline_seconds": 18.0,
+          "training_P_deadline_seconds": 22.0
+        },
+        {
+          "name": "lesson_017",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.21
+          },
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              12,
+              18
+            ],
+            [
+              18,
+              30
+            ]
+          ]
+        },
+        {
+          "name": "lesson_018",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.19
+          },
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              12,
+              18
+            ],
+            [
+              18,
+              30
+            ]
+          ]
+        },
+        {
+          "name": "lesson_019",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.17
+          },
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              12,
+              18
+            ],
+            [
+              18,
+              30
+            ]
+          ]
+        },
+        {
+          "name": "lesson_020",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.15
+          },
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              12,
+              18
+            ],
+            [
+              18,
+              30
+            ]
+          ]
+        },
+        {
+          "name": "lesson_021",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.13
+          },
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              12,
+              18
+            ],
+            [
+              18,
+              30
+            ]
+          ]
+        },
+        {
+          "name": "lesson_022",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.12
+          },
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              12,
+              18
+            ],
+            [
+              18,
+              30
+            ]
+          ]
+        },
+        {
+          "name": "lesson_023",
+          "active_events": 3,
+          "horizon_seconds": 19.5,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.12
+          },
+          "obstacle_scale_z": 0.75,
+          "require_selected_time_progress": true,
+          "training_B_deadline_seconds": 19.5,
+          "training_P_deadline_seconds": 19.5,
+          "training_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              19.5
+            ]
+          ]
+        },
+        {
+          "name": "lesson_024",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.1
+          },
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              30
+            ]
+          ]
+        },
+        {
+          "name": "lesson_025",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.08
+          },
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              30
+            ]
+          ]
+        },
+        {
+          "name": "lesson_026",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.06
+          },
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              30
+            ]
+          ]
+        },
+        {
+          "name": "lesson_027",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.7,
+            -0.015,
+            0.19
+          ],
+          "target_radii_m": {
+            "P": 0.04
+          },
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              30
+            ]
+          ]
+        },
+        {
+          "name": "lesson_028",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.65,
+            0.005,
+            0.19
+          ],
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_029",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "training_target_P_m": [
+            0.6,
+            0.005,
+            0.19
+          ],
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_030",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "P": 0.08
+          }
+        },
+        {
+          "name": "lesson_031",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "P": 0.06
+          }
+        },
+        {
+          "name": "lesson_032",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "P": 0.05
+          }
+        },
+        {
+          "name": "lesson_033",
+          "active_events": 3,
+          "horizon_seconds": 42.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_034",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.2,
+          "placement_transport_center_height_m": 0.19
+        },
+        {
+          "name": "lesson_035",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.18,
+          "placement_transport_center_height_m": 0.19
+        },
+        {
+          "name": "lesson_036",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.16,
+          "placement_transport_center_height_m": 0.1
+        },
+        {
+          "name": "lesson_037",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.14,
+          "placement_transport_center_height_m": 0.1
+        },
+        {
+          "name": "lesson_038",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.12,
+          "placement_transport_center_height_m": 0.1
+        },
+        {
+          "name": "lesson_039",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.1,
+          "placement_transport_center_height_m": 0.1
+        },
+        {
+          "name": "lesson_040",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.08,
+          "placement_transport_center_height_m": 0.1
+        },
+        {
+          "name": "lesson_041",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.06,
+          "placement_transport_center_height_m": 0.1
+        },
+        {
+          "name": "lesson_042",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.05,
+          "placement_transport_center_height_m": 0.07
+        },
+        {
+          "name": "lesson_043",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.04,
+          "placement_transport_center_height_m": 0.07
+        },
+        {
+          "name": "lesson_044",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.04,
+          "placement_transport_center_height_m": 0.04
+        },
+        {
+          "name": "lesson_045",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.04,
+          "placement_transport_center_height_m": 0.04,
+          "placement_bottom_max_m": 0.035
+        },
+        {
+          "name": "lesson_046",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.04,
+          "placement_transport_center_height_m": 0.04,
+          "placement_bottom_max_m": 0.03
+        },
+        {
+          "name": "lesson_047",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.04,
+          "placement_transport_center_height_m": 0.04,
+          "placement_bottom_max_m": 0.025
+        },
+        {
+          "name": "lesson_048",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.04,
+          "placement_transport_center_height_m": 0.04,
+          "placement_bottom_max_m": 0.02
+        },
+        {
+          "name": "lesson_049",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.04,
+          "placement_transport_center_height_m": 0.04,
+          "placement_bottom_max_m": 0.015
+        },
+        {
+          "name": "lesson_050",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.04,
+          "placement_transport_center_height_m": 0.035,
+          "placement_bottom_max_m": 0.01
+        },
+        {
+          "name": "lesson_051",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.04,
+          "placement_transport_center_height_m": 0.03,
+          "placement_bottom_max_m": 0.005
+        },
+        {
+          "name": "lesson_052",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.04,
+          "placement_transport_center_height_m": 0.026,
+          "placement_bottom_max_m": 0.001
+        },
+        {
+          "name": "lesson_053",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_transport_radius_m": 0.04,
+          "placement_transport_center_height_m": 0.025,
+          "require_placement_support": true
+        },
+        {
+          "name": "lesson_054",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "placement_opening_reference_min_m": 0.01,
+          "placement_opening_bottom_max_m": 0.015
+        },
+        {
+          "name": "lesson_055",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "defer_placement_stability": true,
+          "placement_opening_reference_min_m": 0.005,
+          "placement_opening_bottom_max_m": 0.015,
+          "placement_opening_upright_angle_deg": 10.0
+        },
+        {
+          "name": "lesson_056",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "defer_placement_stability": true,
+          "placement_opening_reference_min_m": 0.02,
+          "placement_opening_bottom_max_m": 0.005,
+          "placement_opening_upright_angle_deg": 10.0
+        },
+        {
+          "name": "lesson_057",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "defer_placement_stability": true,
+          "placement_opening_reference_min_m": 0.025,
+          "placement_opening_bottom_max_m": 0.005,
+          "placement_opening_upright_angle_deg": 10.0
+        },
+        {
+          "name": "lesson_058",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "defer_placement_stability": true,
+          "placement_opening_reference_min_m": 0.03,
+          "placement_opening_bottom_max_m": 0.005,
+          "placement_opening_upright_angle_deg": 10.0
+        },
+        {
+          "name": "lesson_059",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "E": 0.16
+          },
+          "training_stability_start_seconds": 68.0,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "lesson_060",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "E": 0.14
+          },
+          "training_stability_start_seconds": 68.0,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "lesson_061",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "E": 0.13
+          },
+          "training_stability_start_seconds": 66.0,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "lesson_062",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "E": 0.12
+          },
+          "training_stability_start_seconds": 66.0,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "lesson_063",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "E": 0.115
+          },
+          "training_stability_start_seconds": 64.0,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "lesson_064",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "E": 0.11
+          },
+          "training_stability_start_seconds": 64.0,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "lesson_065",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "E": 0.1
+          },
+          "training_stability_start_seconds": 64.0,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "lesson_066",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "E": 0.095
+          },
+          "training_stability_start_seconds": 62.0,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "lesson_067",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "E": 0.09
+          },
+          "training_stability_start_seconds": 62.0,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "lesson_068",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "E": 0.08
+          },
+          "training_stability_start_seconds": 62.0,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "lesson_069",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "E": 0.075
+          },
+          "training_stability_start_seconds": 61.0,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "lesson_070",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "E": 0.07
+          },
+          "training_stability_start_seconds": 61.0,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "lesson_071",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "target_radii_m": {
+            "E": 0.06
+          },
+          "training_stability_start_seconds": 60.0,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "lesson_072",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ],
+          "target_radii_m": {
+            "E": 0.055
+          },
+          "training_stability_start_seconds": 58.0
+        },
+        {
+          "name": "lesson_073",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ],
+          "target_radii_m": {
+            "E": 0.05
+          },
+          "training_stability_start_seconds": 58.0
+        },
+        {
+          "name": "lesson_074",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true,
+          "training_full_time_bounds_seconds": [
+            [
+              6,
+              7
+            ],
+            [
+              17.75,
+              18
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              50,
+              55
+            ],
+            [
+              59,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "lesson_075",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_076",
+          "active_events": 4,
+          "horizon_seconds": 58.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.5,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_077",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.625,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_078",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.65,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_079",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.675,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_080",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.7,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_081",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.725,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_082",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.75,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_083",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.875,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_084",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.925,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_085",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.95,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_086",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift",
+          "obstacle_scale_z": 0.975,
+          "require_selected_time_progress": true
+        },
+        {
+          "name": "lesson_011",
+          "active_events": 5,
+          "horizon_seconds": 70.0,
+          "pickup_mode": "lift"
+        }
+      ],
+      "require_grounded_progress": false,
+      "training_time_bounds_seconds_by_active_events": {
+        "2": [
+          [
+            6,
+            7
+          ],
+          [
+            15,
+            18
+          ]
+        ],
+        "3": [
+          [
+            6,
+            7
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            20,
+            38
+          ]
+        ],
+        "4": [
+          [
+            6,
+            7
+          ],
+          [
+            17.75,
+            18
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            50,
+            55
+          ]
+        ]
+      }
+    },
+    "actor_learning_rate": 3e-05,
+    "rollout_threads": 16,
+    "history_score_feature_scales": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.01,
+      0.01,
+      1.0
+    ],
+    "tolerance_seconds_by_event": [
+      0.5,
+      0.5,
+      4.0,
+      2.5,
+      2.5
+    ],
+    "grounding_transition": "current_goal_only"
+  },
+  "inner_route": {
+    "lower_y_max_m": -0.18,
+    "entry_x_min_m": 0.65,
+    "middle_y_min_m": -0.07,
+    "predicate_position": "measured_payload_center",
+    "scope": "Until-left spatial guard from mission start through the P witness; forbids the left outer crossing of the lower-wall band."
+  },
+  "task_contract": {
+    "version": "maze_pick_place_v1",
+    "finger_table_margin_m": 0.005,
+    "require_table_contact_for_placement": true,
+    "physical_support_certified": false
+  },
+  "operating_area": {
+    "xy_min": [
+      0,
+      -0.4
+    ],
+    "xy_max": [
+      1.2,
+      0.4
+    ],
+    "tool_edge_margin": 0.02,
+    "units": "m",
+    "measurement_date": "2026-10-27",
+    "frame": "x forward from base; y left; base origin at (0,0)",
+    "source": "User measured usable area: forward 1.20 m, left/right 0.40 m",
+    "tool_bodies": [
+      "hand",
+      "left_finger",
+      "right_finger"
+    ]
+  }
+}

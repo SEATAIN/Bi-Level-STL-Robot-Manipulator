@@ -1,0 +1,610 @@
+{
+  "design_only": false,
+  "physics_dt": 0.002,
+  "control_dt": 0.05,
+  "joint_speed_limit": 0.6,
+  "joint_acceleration_limit": 2,
+  "reference_error_limit": 0.12,
+  "collision_margin": 0.005,
+  "home": [
+    -0.507098504392337,
+    -0.17045991144131284,
+    0.0,
+    -2.669615051632987,
+    0.0,
+    2.4991551401916743,
+    0.785398
+  ],
+  "table": {
+    "center": [
+      0.6,
+      0,
+      -0.04
+    ],
+    "half_size": [
+      0.6,
+      0.4,
+      0.04
+    ],
+    "leg_x": [
+      0.12,
+      1.08
+    ],
+    "leg_y": [
+      -0.28,
+      0.28
+    ],
+    "dimensions_status": "measured_operating_area"
+  },
+  "task": {
+    "horizon": 55,
+    "distance_scale": 0.05,
+    "joint_scale": 0.1,
+    "tcp_height": [
+      0.02,
+      0.25
+    ]
+  },
+  "workspace": {
+    "xy_min": [
+      0.27,
+      -0.31
+    ],
+    "xy_max": [
+      0.81,
+      0.31
+    ]
+  },
+  "target_radius": 0.04,
+  "family": "reach_avoid",
+  "id": "reach_avoid_pick_place",
+  "title": "Reach and Avoidance with Pick and Place",
+  "target_names": [
+    "A",
+    "B",
+    "C",
+    "E"
+  ],
+  "target_centers": [
+    [
+      0.36,
+      -0.2,
+      0.025
+    ],
+    [
+      0.68,
+      -0.24,
+      0.19
+    ],
+    [
+      0.54,
+      0.05,
+      0.025
+    ],
+    [
+      0.34,
+      0.16,
+      0.19
+    ]
+  ],
+  "obstacles": [
+    {
+      "name": "O1_block_AB",
+      "shape": "box",
+      "center": [
+        0.51,
+        -0.22,
+        0.1
+      ],
+      "half_size": [
+        0.02,
+        0.025,
+        0.1
+      ],
+      "rgba": [
+        0.76,
+        0.3,
+        0.23,
+        1
+      ]
+    },
+    {
+      "name": "O2_block_BC",
+      "shape": "box",
+      "center": [
+        0.62,
+        -0.12,
+        0.1
+      ],
+      "half_size": [
+        0.025,
+        0.025,
+        0.1
+      ],
+      "rgba": [
+        0.76,
+        0.3,
+        0.23,
+        1
+      ]
+    },
+    {
+      "name": "O3_lower_outer",
+      "shape": "box",
+      "center": [
+        0.81,
+        -0.3,
+        0.1
+      ],
+      "half_size": [
+        0.025,
+        0.025,
+        0.1
+      ],
+      "rgba": [
+        0.48,
+        0.37,
+        0.64,
+        1
+      ]
+    },
+    {
+      "name": "O4_upper_outer",
+      "shape": "box",
+      "center": [
+        0.8,
+        0.29,
+        0.1
+      ],
+      "half_size": [
+        0.025,
+        0.025,
+        0.1
+      ],
+      "rgba": [
+        0.48,
+        0.37,
+        0.64,
+        1
+      ]
+    },
+    {
+      "name": "O5_upper_outer",
+      "shape": "box",
+      "center": [
+        0.4,
+        0.29,
+        0.1
+      ],
+      "half_size": [
+        0.02,
+        0.025,
+        0.1
+      ],
+      "rgba": [
+        0.48,
+        0.37,
+        0.64,
+        1
+      ]
+    }
+  ],
+  "manipulation": {
+    "status": "layout_review_only",
+    "object": {
+      "name": "payload",
+      "size": [
+        0.06,
+        0.03,
+        0.05
+      ],
+      "mass_kg": 0.06,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "rgba": [
+        1.0,
+        0.66,
+        0.08,
+        1
+      ]
+    },
+    "pickup": "A",
+    "checkpoints": [
+      "B"
+    ],
+    "place": "C",
+    "finish": "E",
+    "carry_tcp_height_m": 0.19,
+    "lift_object_bottom_min_m": 0.1,
+    "inspection_finger_joint_m": 0.015,
+    "pickup_guard_radius_m": 0.09,
+    "drop_guard_radius_m": 0.085,
+    "placement_xy_tolerance_m": 0.04,
+    "placement_center_height_tolerance_m": 0.005,
+    "placement_speed_tolerance_m_s": 0.01,
+    "retreat_height_min_m": 0.14,
+    "planned_grasp_evidence": "Both finger contacts plus lifted object and bounded object/tool relative motion; a close command or a TCP visit alone is insufficient.",
+    "allowed_contacts": [
+      "payload-table support",
+      "payload-left/right finger grasp"
+    ],
+    "forbidden_contacts": [
+      "robot-obstacle",
+      "robot-table",
+      "unapproved self-contact",
+      "payload-obstacle",
+      "payload-nonfinger robot contact"
+    ],
+    "planning_requirement": "Carry predictions must include payload geometry and grasp mode. Global safe excludes only explicit task contacts, never obstacle contacts. No kinematic weld is claimed as a physical grasp."
+  },
+  "manipulation_runtime": {
+    "finger_speed_m_s": 0.04,
+    "gripper_servo_gain_scale": 2.0,
+    "contact_solver": {
+      "cone": "elliptic",
+      "impratio": 10
+    },
+    "reference_fallback": "none",
+    "physical_grasp_required": true,
+    "native_physics_training": true,
+    "finger_command_mode": "position"
+  },
+  "tgpo": {
+    "hidden": [
+      512,
+      512,
+      512
+    ],
+    "policy_dt": 0.05,
+    "batch_size": 128,
+    "learning_rate": 0.0001,
+    "ppo_epochs": 8,
+    "minibatch_size": 16384,
+    "gamma": 0.9987476493904754,
+    "gae_lambda": 0.9872585449014338,
+    "clip_epsilon": 0.2,
+    "grad_norm_clip": 0.5,
+    "entropy_coefficient": 0.001,
+    "initial_log_std": [
+      -5.0,
+      -5.0,
+      -5.0,
+      -5.0,
+      -3.487771511077881,
+      -4.622517108917236,
+      -5.0,
+      -3.1040096282958984
+    ],
+    "initial_jitter_rad": 0.008,
+    "initial_object_xy_jitter_m": 0.003,
+    "elite_size": 512,
+    "tolerance_seconds": 0.5,
+    "sampling": {
+      "uniform_fraction": 0.5,
+      "mcmc_fraction": 0.4,
+      "steps": 500,
+      "warmup": 200,
+      "proposal_steps": 10,
+      "temperature": 1.0
+    },
+    "reward": {
+      "distance": 1.25,
+      "invariance": -8.75,
+      "pose_distance_m_per_rad": 0.05,
+      "progress": 200.0,
+      "release_guidance_fade_m": 0.015,
+      "release_guidance_full_height_m": 0.03,
+      "scale": 0.05,
+      "success": 50.0,
+      "terminal_robustness": 300.0,
+      "release_guidance_xy_fade_m": 0.005
+    },
+    "curriculum": {
+      "kind": "task_curriculum_and_prefix",
+      "minimum_iterations": 5,
+      "evaluate_every": 5,
+      "promotion_success_rate": 0.8,
+      "full_task_minimum_iterations": 100,
+      "stages": [
+        {
+          "active_events": 1,
+          "horizon_seconds": 12.0,
+          "name": "lesson_002",
+          "pickup_mode": "lift"
+        },
+        {
+          "active_events": 3,
+          "horizon_seconds": 27.0,
+          "name": "lesson_003",
+          "pickup_mode": "lift",
+          "target_radii_m": {
+            "B": 0.12
+          }
+        },
+        {
+          "active_events": 3,
+          "horizon_seconds": 27.0,
+          "name": "lesson_004",
+          "pickup_mode": "lift",
+          "target_radii_m": {
+            "B": 0.06
+          }
+        },
+        {
+          "active_events": 3,
+          "horizon_seconds": 27.0,
+          "name": "lesson_005",
+          "pickup_mode": "lift"
+        },
+        {
+          "active_events": 4,
+          "horizon_seconds": 45.0,
+          "name": "lesson_006",
+          "pickup_mode": "lift"
+        },
+        {
+          "active_events": 4,
+          "horizon_seconds": 45.2,
+          "name": "lesson_007",
+          "pickup_mode": "lift"
+        },
+        {
+          "active_events": 4,
+          "horizon_seconds": 46.0,
+          "name": "lesson_008",
+          "pickup_mode": "lift"
+        },
+        {
+          "active_events": 4,
+          "horizon_seconds": 50.0,
+          "name": "lesson_009",
+          "pickup_mode": "lift"
+        },
+        {
+          "active_events": 4,
+          "horizon_seconds": 55.0,
+          "name": "lesson_010",
+          "pickup_mode": "lift"
+        },
+        {
+          "active_events": 5,
+          "horizon_seconds": 55.0,
+          "name": "lesson_011",
+          "pickup_mode": "lift"
+        }
+      ],
+      "require_grounded_progress": false,
+      "training_time_bounds_seconds_by_active_events": {
+        "1": [
+          [
+            6.0,
+            7.0
+          ]
+        ],
+        "3": [
+          [
+            6.0,
+            7.0
+          ],
+          [
+            26.5,
+            27.0
+          ],
+          [
+            26.5,
+            27.0
+          ]
+        ],
+        "4": [
+          [
+            6.0,
+            7.0
+          ],
+          [
+            26.5,
+            27.0
+          ],
+          [
+            26.5,
+            27.0
+          ],
+          [
+            44.5,
+            45.0
+          ]
+        ]
+      }
+    },
+    "actor_learning_rate": 3e-06,
+    "rollout_threads": 32,
+    "history_score_feature_scales": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.01,
+      0.01,
+      1.0
+    ]
+  },
+  "bilevel": {
+    "reference_fallback": "none",
+    "samples": 64,
+    "horizon_steps": 32,
+    "iterations": 1,
+    "noise_std": 0.02,
+    "temperature": 0.05,
+    "shrink": 0.8,
+    "exploration": 1.0,
+    "noise_correlation": 0.0,
+    "distance_weight": 0.0,
+    "slew_weight": 0.0,
+    "hard_candidate_filter": false,
+    "weighted_mean_replacement": false,
+    "penalty": {
+      "initial_slack": 12.0,
+      "goal_steady": 0.15,
+      "guard_steady": 0.15,
+      "cap": 0.25,
+      "goal_weight": 8.0,
+      "safety_weight": 20.0,
+      "backup_weight": 8.0,
+      "margin": 0.1,
+      "initial_slack_by_clause": [
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        350.0,
+        350.0,
+        350.0
+      ]
+    }
+  },
+  "evaluation": {
+    "trials_per_method": 20,
+    "seed": 26111605,
+    "methods": [
+      "full",
+      "high_only",
+      "low_only"
+    ],
+    "initial_jitter_rad": 0.008,
+    "initial_object_xy_jitter_m": 0.003,
+    "metrics": [
+      "success_rate",
+      "mean_rho"
+    ]
+  },
+  "task_spec": {
+    "semantics": "Conjunction of bounded F/G/strong-Until clauses with closed intervals and a witness-inclusive Until prefix. Times are absolute seconds.",
+    "formula": "G[0,55] S & (near_A U[0,12] picked) & (lower_lane U[0,27] (held & B)) & (outside_C U[0,27] (held & B)) & G[12,27] held & F[28,45] placed_C & G[45,55] stable_C & F[46,55] (at_E & released)",
+    "predicates": {
+      "S": "All approved robot/payload collision, joint, mode-specific height and measured-area constraints; intentional grasp/support contacts handled explicitly.",
+      "near_A": "TCP planar distance from A <= 0.09 m.",
+      "picked": "Physical grasp evidence AND payload bottom >= 0.10 m above table.",
+      "held": "Physical grasp maintained; no dropped-object or false-grasp event.",
+      "lower_lane": "TCP y <= 0 m until the carried object reaches B.",
+      "B": "Carried object center within the 0.04 m sphere at B.",
+      "at_E": "TCP within the 0.04 m sphere at the independent final target E.",
+      "released": "Gripper open, held=false and no finger-payload contact; payload remains placed at C.",
+      "outside_C": "TCP planar distance from C >= 0.085 m before B is reached with payload.",
+      "placed_C": "Payload supported at C within position/height tolerances, upright and slow, fingers released, held=false.",
+      "stable_C": "Released payload remains supported, upright, slow and within C tolerances."
+    },
+    "clauses": [
+      {
+        "op": "G",
+        "interval": [
+          0,
+          55
+        ],
+        "predicate": "S"
+      },
+      {
+        "op": "U",
+        "interval": [
+          0,
+          12
+        ],
+        "left": "near_A",
+        "right": "picked"
+      },
+      {
+        "op": "U",
+        "interval": [
+          0,
+          27
+        ],
+        "left": "lower_lane",
+        "right": "held & B"
+      },
+      {
+        "op": "U",
+        "interval": [
+          0,
+          27
+        ],
+        "left": "outside_C",
+        "right": "held & B"
+      },
+      {
+        "op": "G",
+        "interval": [
+          12,
+          27
+        ],
+        "predicate": "held"
+      },
+      {
+        "op": "F",
+        "interval": [
+          28,
+          45
+        ],
+        "predicate": "placed_C"
+      },
+      {
+        "op": "G",
+        "interval": [
+          45,
+          55
+        ],
+        "predicate": "stable_C"
+      },
+      {
+        "op": "F",
+        "interval": [
+          46,
+          55
+        ],
+        "predicate": "at_E & released"
+      }
+    ]
+  },
+  "collision_geometry": {
+    "convex_face_mesh_pairs": [
+      [
+        "link5_c2",
+        "link7_c"
+      ]
+    ],
+    "convex_face_world_meshes": [
+      "hand_c"
+    ],
+    "convex_face_mesh_box_pairs": [
+      [
+        "hand_c",
+        "payload_box"
+      ]
+    ],
+    "convex_face_mesh_box_max_axes": 64,
+    "convex_face_max_axes": 32,
+    "convex_face_mesh_box_edge_max_axes": 32
+  },
+  "operating_area": {
+    "xy_min": [
+      0,
+      -0.4
+    ],
+    "xy_max": [
+      1.2,
+      0.4
+    ],
+    "tool_edge_margin": 0.02,
+    "units": "m",
+    "measurement_date": "2026-10-27",
+    "frame": "x forward from base; y left; base origin at (0,0)",
+    "source": "User measured usable area: forward 1.20 m, left/right 0.40 m",
+    "tool_bodies": [
+      "hand",
+      "left_finger",
+      "right_finger"
+    ]
+  }
+}
